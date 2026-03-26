@@ -1,0 +1,20 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidEvaluation(data) {
+      return data.keys().hasAll(['teamName', 'order', 'examDate', 'members', 'assignedTasks', 'totalTimeSeconds', 'totalScore', 'createdAt', 'evaluatorUid', 'evaluatorName']) &&
+             data.evaluatorUid == request.auth.uid;
+    }
+
+    match /evaluations/{evaluationId} {
+      allow create: if isAuthenticated() && isValidEvaluation(request.resource.data);
+      allow read: if isAuthenticated();
+      allow update, delete: if false;
+    }
+  }
+}

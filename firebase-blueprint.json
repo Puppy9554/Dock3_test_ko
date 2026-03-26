@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "Evaluation": {
+      "title": "Evaluation",
+      "description": "A record of a team's practical exam evaluation, including individual member scores.",
+      "type": "object",
+      "properties": {
+        "teamName": { "type": "string" },
+        "order": { "type": "string", "description": "우선 or 후선" },
+        "examDate": { "type": "string", "format": "date-time" },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "company": { "type": "string" },
+              "title": { "type": "string" },
+              "scores": {
+                "type": "object",
+                "additionalProperties": { "type": "number" }
+              }
+            }
+          }
+        },
+        "assignedTasks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" }
+            }
+          }
+        },
+        "totalTimeSeconds": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "evaluatorUid": { "type": "string" }
+      },
+      "required": ["teamName", "order", "examDate", "members", "assignedTasks", "totalTimeSeconds", "totalScore", "createdAt", "evaluatorUid"]
+    }
+  },
+  "firestore": {
+    "evaluations/{evaluationId}": {
+      "schema": "Evaluation",
+      "description": "Stores all team evaluations."
+    }
+  }
+}
